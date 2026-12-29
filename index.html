@@ -7,20 +7,21 @@
 <meta name="theme-color" content="#10B981">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--g:#10B981;--gd:#047857;--gl:#D1FAE5;--y:#FBBF24;--yl:#FEF3C7;--k:#1F2937;--k2:#4B5563;--k3:#9CA3AF;--bd:#E5E7EB;--bg:#F6F7F9;--r:#EF4444;--rl:#FEE2E2;--brand:#10B981}
+:root{--g:#10B981;--gd:#047857;--gl:#D1FAE5;--y:#FBBF24;--yl:#FEF3C7;--k:#1F2937;--k2:#4B5563;--k3:#9CA3AF;--bd:#E5E7EB;--bg:#F6F7F9;--r:#EF4444;--rl:#FEE2E2;--brand:#10B981;--am:#10B981;--ink:#fff;--fondo:#fff;--corte:-12deg}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font:15px/1.5 Poppins,system-ui,sans-serif;background:var(--bg);color:var(--k)}
+body{margin:0;font:15px/1.5 Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--k)}
 button,select,input{font:inherit}
-header{background:#fff;border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{background:var(--fondo);border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header.oscuro{border-bottom:0;justify-content:center}header .logo{height:60px;display:block}header.oscuro .muted{display:none}
 header .gym{display:flex;align-items:center;gap:10px;font-weight:600}
-.badge{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.badge{width:36px;height:36px;border-radius:10px;background:var(--am);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
 main{max-width:760px;margin:0 auto;padding:16px}
 .card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
 .card h3{margin:0 0 10px;font-size:16px;font-weight:600}
 .muted{color:var(--k2);font-size:13px}
-.btn{border:0;border-radius:12px;padding:11px 16px;cursor:pointer;background:var(--g);color:#fff;font-weight:500;min-height:44px}
+.btn{border:0;border-radius:14px;padding:12px 18px;cursor:pointer;background:var(--am);color:var(--ink);font-weight:800;min-height:48px}
 .btn.sec{background:var(--bg);color:var(--k);border:1px solid var(--bd)}
 .btn.red{background:var(--r)}
 .btn.full{width:100%}
@@ -36,11 +37,51 @@ input,select{width:100%;border:1px solid var(--bd);border-radius:10px;padding:10
 .big{font-size:52px;font-weight:600;line-height:1}
 .center{text-align:center}
 .light{width:170px;height:170px;border-radius:50%;margin:16px auto;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:600;color:#fff}
-.tab{background:var(--k);color:#fff;min-height:100vh;padding:20px}
-.tab .card{background:#111827;border-color:#374151;color:#fff}
-.tbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.tbtn{background:#374151;color:#fff;border:0;border-radius:16px;padding:26px 10px;font-size:20px;font-weight:500;cursor:pointer}
-.qr{background:#fff;border-radius:16px;padding:16px;display:inline-block}
+/* ---- Tablet ---- */
+body.tablet{background:var(--fondo);color:#fff;height:100vh;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.tb{height:100vh;display:flex;flex-direction:column}
+.tb header{background:none;border:0;padding:2.5vh 4vw 0}
+.tb header .logo{height:clamp(70px,13vh,130px);margin-left:-10px}
+.tb header .nom{font-size:clamp(28px,6vmin,60px);font-weight:900}
+#hora{font-size:clamp(34px,7vmin,72px);font-weight:800;font-variant-numeric:tabular-nums}
+.tb main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:4vh;padding:2vh 4vw 4vh;max-width:none;margin:0}
+.tb h1{font-size:clamp(38px,8.6vmin,92px);font-weight:900;line-height:1.02;letter-spacing:-.02em;margin:0}
+.tb h1 em{font-style:normal;color:var(--am)}
+.tb p{font-size:clamp(22px,3.8vmin,38px);font-weight:600;line-height:1.3;margin:0}
+.lista{display:flex;gap:2vw;padding:0 4vh}
+.tbtn{position:relative;overflow:hidden;flex:1 1 0;min-width:0;height:36vh;border:0;cursor:pointer;background:var(--am);color:var(--ink);font:inherit;transform:skewX(var(--corte));transition:background .12s,transform .12s;animation:sube .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*80ms)}
+.tbtn span{display:block;transform:skewX(calc(var(--corte)*-1));font-size:clamp(30px,min(6.4vmin,3.7vw),66px);font-weight:900;letter-spacing:-.02em;overflow-wrap:anywhere;padding:0 8px}
+.tbtn::after{content:"";position:absolute;inset:0;width:35%;background:#fff;opacity:.55;transform:translateX(-120%);animation:brillo 7s calc(1.5s + var(--i)*180ms) infinite}
+.tbtn:active{background:#fff;transform:skewX(var(--corte)) scale(.97)}
+@keyframes sube{from{transform:skewX(var(--corte)) translateY(60px);opacity:0}}
+@keyframes brillo{0%{transform:translateX(-120%)}11%,100%{transform:translateX(420%)}}
+.tsec{align-self:flex-start;border:4px solid #fff;background:none;color:#fff;padding:1.8vh 34px;font:inherit;font-size:clamp(24px,4vmin,42px);font-weight:800;cursor:pointer}
+.tsec:active{background:#fff;color:#000}
+.pie{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.escanear{flex:1;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:5vw}
+.escanear>div:first-child{display:flex;flex-direction:column;gap:3vh;min-width:0;flex:1}
+.cuenta{font-size:clamp(80px,20vmin,210px);font-weight:900;line-height:.9;color:var(--am);font-variant-numeric:tabular-nums}
+.qrbox{flex:none;position:relative;width:min(66vh,46vw);aspect-ratio:1;background:#fff;padding:2.6vh;outline:14px solid var(--am);outline-offset:0;animation:aparece .35s cubic-bezier(.2,.8,.2,1) both}
+.qrbox img,.qrbox canvas{width:100%!important;height:100%!important;display:block;image-rendering:pixelated}
+@keyframes aparece{from{transform:scale(.9);opacity:0}}
+#res{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center;padding:24px;background:#0a7a34;color:#fff;animation:barrido .4s cubic-bezier(.2,.8,.2,1) both}
+#res.rojo{background:#c0151b}
+@keyframes barrido{from{clip-path:polygon(0 0,0 0,-30% 100%,-30% 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%)}}
+#res svg{width:34vmin;height:34vmin;fill:none;stroke:#fff;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+#res path{stroke-dasharray:140;animation:traza .45s .2s ease-out both}
+@keyframes traza{from{stroke-dashoffset:140}}
+#res h1{font-size:clamp(46px,12vmin,140px);font-weight:900;margin:0;overflow-wrap:anywhere}
+#res p{font-size:clamp(28px,5.4vmin,64px);font-weight:700;margin:0}
+@media (orientation:portrait){
+  .lista{flex-direction:column;gap:2.4vh;padding:0 2vh}
+  .tbtn{flex:none;height:13vh}
+  .tbtn span{font-size:clamp(36px,8.4vw,80px)}
+  .escanear{flex-direction:column;justify-content:center;text-align:center}
+  .escanear>div:first-child{flex:none;align-items:center;gap:2vh}
+  .escanear .tsec{align-self:center}
+  .qrbox{width:min(72vw,46vh);order:-1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .step{font-size:13px;color:var(--k2)}
 .bar{height:6px;background:var(--bd);border-radius:9px;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--brand);border-radius:9px}
 .seg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;flex:none}
@@ -72,11 +113,17 @@ const fecha=d=>d?new Date(d+'T12:00').toLocaleDateString('es-AR',{day:'numeric',
 const hora=t=>new Date(t).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const errMsg=e=>(e&&(e.message||e.error_description))||'Algo salió mal. Probá de nuevo.';
 let GYM=null,MODS={};
-function brand(g){if(g&&g.color)document.documentElement.style.setProperty('--brand',g.color)}
-function head(title){return `<header><div class="gym"><div class="badge">${esc((title||'O')[0])}</div>${esc(title||'OnDía')}</div>${'<span class="muted">OnDía</span>'}</header>`}
+function lum(hex){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function brand(g){if(!g)return;const s=document.documentElement.style;
+  if(g.color){s.setProperty('--am',g.color);s.setProperty('--brand',g.color);s.setProperty('--ink',lum(g.color)>.4?'#000':'#fff')}
+  if(g.fondo)s.setProperty('--fondo',g.fondo)}
+const oscuro=()=>GYM&&GYM.fondo&&lum(GYM.fondo)<.3
+function head(title){
+  if(GYM&&GYM.logo)return `<header class="${oscuro()?'oscuro':''}"><img class="logo" src="${esc(GYM.logo)}" alt="${esc(GYM.nombre)}"><span class="muted">OnDía</span></header>`;
+  return `<header><div class="gym"><div class="badge">${esc((title||'O')[0])}</div>${esc(title||'OnDía')}</div><span class="muted">OnDía</span></header>`}
 async function rpc(fn,args){const {data,error}=await sb.rpc(fn,args||{});if(error)throw error;return data}
 async function cargarGym(slug){
-  const {data,error}=await sb.from('gimnasios').select('id,slug,nombre,color').eq('slug',slug).maybeSingle();
+  const {data,error}=await sb.from('gimnasios').select('id,slug,nombre,color,fondo,logo').eq('slug',slug).maybeSingle();
   if(error)throw error; if(!data)throw new Error('No encontramos ese gimnasio.');
   GYM=data;brand(GYM);
   const m=await sb.from('modulos').select('modulo,estado');(m.data||[]).forEach(x=>MODS[x.modulo]=x.estado);
@@ -88,7 +135,7 @@ function modal(html){const d=document.createElement('div');d.className='modal';d
 /* ---------- Login con Google (sin secreto: token de Google verificado por Supabase) ---------- */
 async function sha256hex(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function pantallaLogin(titulo,sub,despues){
-  app.innerHTML=head(GYM&&GYM.nombre)+`<main><div class="card center" style="margin-top:30px"><div class="badge" style="width:64px;height:64px;font-size:26px;margin:0 auto 12px">${esc((GYM&&GYM.nombre||'O')[0])}</div><h2 style="margin:0 0 6px;font-weight:600">${esc(titulo)}</h2><p class="muted">${esc(sub)}</p><div id="gbtn"></div><div class="err" id="lerr" aria-live="polite"></div></div></main>`;
+  app.innerHTML=head(GYM&&GYM.nombre)+`<main><div class="card center" style="margin-top:30px">${GYM&&GYM.logo?'':`<div class="badge" style="width:64px;height:64px;font-size:26px;margin:0 auto 12px">${esc((GYM&&GYM.nombre||'O')[0])}</div>`}<h2 style="margin:0 0 6px;font-weight:600">${esc(titulo)}</h2><p class="muted">${esc(sub)}</p><div id="gbtn"></div><div class="err" id="lerr" aria-live="polite"></div></div></main>`;
   const raw=crypto.randomUUID()+crypto.randomUUID(), hashed=await sha256hex(raw);
   const init=()=>{
     google.accounts.id.initialize({client_id:GOOGLE_ID,nonce:hashed,auto_select:false,
@@ -156,34 +203,56 @@ function registro(slug){
 }
 
 /* ---------- Tablet ---------- */
+let RELOJ=null,TAB_T=null;
+const ahoraAR=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'America/Argentina/Buenos_Aires'}));
+function hhmm(){const d=ahoraAR();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function saludo(){const h=ahoraAR().getHours();return h<12?'Buenos días.':h<20?'Buenas tardes.':'Buenas noches.'}
+function tabHead(){return `<header>${GYM.logo?`<img class="logo" src="${esc(GYM.logo)}" alt="${esc(GYM.nombre)}">`:`<div class="nom">${esc(GYM.nombre)}</div>`}<div id="hora">${hhmm()}</div></header>`}
+function limpiarTab(){if(TAB_T){clearInterval(TAB_T);TAB_T=null}const r=document.getElementById('res');if(r)r.remove()}
 async function tablet(tok){
+  limpiarTab();document.body.className='tablet';
+  if(!RELOJ)RELOJ=setInterval(()=>{const e=document.getElementById('hora');if(e)e.textContent=hhmm()},5000);
   let ini;
-  try{ini=await rpc('tablet_inicio',{p_token:tok})}catch(e){app.innerHTML=`<div class="tab center"><h2>Tablet no autorizada</h2><p>${esc(errMsg(e))}</p></div>`;return}
+  try{ini=await rpc('tablet_inicio',{p_token:tok})}catch(e){app.innerHTML=`<div class="tb"><main><h1>Tablet no autorizada</h1><p>${esc(errMsg(e))}</p></main></div>`;setTimeout(()=>tablet(tok),60000);return}
   GYM=ini.gimnasio;brand(GYM);
-  if(ini.qr_estado!=='activa'){app.innerHTML=`<div class="tab center"><h2>${esc(GYM.nombre)}</h2><p>El presente con QR está ${ini.qr_estado==='mantenimiento'?'en mantenimiento':'en construcción'}. Volvé pronto.</p></div>`;setTimeout(()=>tablet(tok),60000);return}
-  const regUrl=BASE+'?g='+encodeURIComponent(GYM.slug);
-  app.innerHTML=`<div class="tab"><h2 class="center" style="font-weight:600">${esc(GYM.nombre)} · Elegí tu clase</h2><div class="tbtns">${ini.clases.map(c=>`<button class="tbtn" data-id="${esc(c.id)}">${esc(c.nombre)}</button>`).join('')||'<p class="center">No hay clases cargadas.</p>'}</div>
-   <div class="center" style="margin-top:28px"><p style="color:#9CA3AF">¿Primera vez? Escaneá para registrarte</p><div class="qr" id="reg"></div></div></div>`;
-  new QRCode(document.getElementById('reg'),{text:regUrl,width:120,height:120});
+  if(ini.qr_estado!=='activa'){app.innerHTML=`<div class="tb">${tabHead()}<main><h1>${ini.qr_estado==='mantenimiento'?'En mantenimiento':'En construcción'}</h1><p>El presente con QR vuelve pronto.</p></main></div>`;setTimeout(()=>tablet(tok),60000);return}
+  app.innerHTML=`<div class="tb">${tabHead()}<main>
+    <h1>${saludo()}<br><em>¿Qué entrenás hoy?</em></h1>
+    <div class="lista">${ini.clases.map((c,i)=>`<button class="tbtn" style="--i:${i}" data-id="${esc(c.id)}"><span>${esc(c.nombre)}</span></button>`).join('')||'<p>No hay clases cargadas.</p>'}</div>
+    <div class="pie"><p>¿Primera vez?</p><button class="tsec" id="regb">Registrarse</button></div></main></div>`;
   app.querySelectorAll('.tbtn').forEach(b=>b.onclick=()=>tabletQR(tok,b.dataset.id,b.textContent));
+  document.getElementById('regb').onclick=()=>tabletRegistro(tok);
+}
+function pantallaQR(titulo,url,seg){
+  app.innerHTML=`<div class="tb">${tabHead()}<main><div class="escanear"><div><h1>${esc(titulo)}</h1><p>Escaneá con la cámara de tu celular</p><div class="cuenta" id="s">${seg}</div><button class="tsec" id="can">Cancelar</button></div><div class="qrbox"><div id="qr"></div></div></div></main></div>`;
+  new QRCode(document.getElementById('qr'),{text:url,width:512,height:512,correctLevel:QRCode.CorrectLevel.M});
+}
+function tabletRegistro(tok){
+  limpiarTab();let seg=60;
+  pantallaQR('Registrate',BASE+'?g='+encodeURIComponent(GYM.slug),seg);
+  document.getElementById('can').onclick=()=>tablet(tok);
+  TAB_T=setInterval(()=>{seg--;const s=document.getElementById('s');if(s)s.textContent=seg;if(seg<=0)tablet(tok)},1000);
 }
 async function tabletQR(tok,tipo,nombre){
-  let r;try{r=await rpc('tablet_qr',{p_token:tok,p_tipo:tipo})}catch(e){alertaTab(false,errMsg(e),tok);return}
-  const url=BASE+'?g='+encodeURIComponent(GYM.slug)+'&q='+r.qr;
-  let seg=30,fin=false;
-  app.innerHTML=`<div class="tab center"><h2 style="font-weight:600">${esc(nombre)} · Escaneá con tu celu</h2><div class="qr"><div id="qr"></div></div><p style="font-size:18px">Se cierra en <b id="s">${seg}</b> s</p><button class="btn sec" id="can">Cancelar</button></div>`;
-  new QRCode(document.getElementById('qr'),{text:url,width:260,height:260});
-  const t=setInterval(async()=>{
-    seg-=1.5;const s=document.getElementById('s');if(s)s.textContent=Math.max(0,Math.ceil(seg));
+  limpiarTab();
+  let r;try{r=await rpc('tablet_qr',{p_token:tok,p_tipo:tipo})}catch(e){alertaTab(false,'No se pudo',errMsg(e),tok);return}
+  let seg=30,fin=false,cont=0;
+  pantallaQR(nombre,BASE+'?g='+encodeURIComponent(GYM.slug)+'&q='+r.qr,seg);
+  document.getElementById('can').onclick=()=>{fin=true;tablet(tok)};
+  TAB_T=setInterval(async()=>{
+    cont++;seg=Math.max(0,30-Math.floor(cont/2));const s=document.getElementById('s');if(s)s.textContent=seg;
+    if(cont%2)return;
     try{const x=await rpc('tablet_resultado',{p_token:tok,p_qr:r.qr});
       if(fin)return;
-      if(x.estado==='ok'||x.estado==='rechazado'){fin=true;clearInterval(t);alertaTab(x.estado==='ok',(x.nombre?x.nombre+' · ':'')+x.mensaje,tok)}
-      else if(x.estado==='vencido'||seg<=0){fin=true;clearInterval(t);tablet(tok)}}catch(e){}
-  },1500);
-  document.getElementById('can').onclick=()=>{fin=true;clearInterval(t);tablet(tok)};
+      if(x.estado==='ok'||x.estado==='rechazado'){fin=true;alertaTab(x.estado==='ok',x.nombre||'',x.mensaje,tok)}
+      else if(x.estado==='vencido'||seg<=0){fin=true;tablet(tok)}}catch(e){}
+  },500);
 }
-function alertaTab(ok,msg,tok){
-  app.innerHTML=`<div class="tab center"><div class="light" style="background:${ok?'var(--g)':'var(--r)'}">${ok?'✓':'✕'}</div><p style="font-size:22px">${esc(msg)}</p></div>`;
+function alertaTab(ok,titulo,msg,tok){
+  limpiarTab();
+  const d=document.createElement('div');d.id='res';if(!ok)d.className='rojo';d.setAttribute('role','alert');
+  d.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${ok?'M22 52 L42 72 L78 32':'M28 28 L72 72 M72 28 L28 72'}"/></svg><h1>${esc(titulo||(ok?'¡Listo!':'No se pudo'))}</h1><p>${esc(msg)}</p>`;
+  document.body.appendChild(d);
   setTimeout(()=>tablet(tok),5000);
 }
 
